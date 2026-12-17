@@ -1,26 +1,28 @@
-"""Entry for the make.fun bounty: The One Reply That Ends Any Group-Chat Argument.
+"""Write the one reply that ends any group-chat argument.
 
-One message meant to stop a heated group chat cold. It names what the
-thread has become (an argument about the argument), gives everyone a
-face-saving laugh, and redirects the energy into a race to post an
-actual solution, with snacks as the stakes for everyone else.
-
-Writes the text to /output/entry.txt (or ./output/entry.txt when
-/output does not exist, for local reproduction). Standard library only.
+The line works by changing the price of the next message: arguing
+further now costs snacks and a very awkward explanation, while
+staying silent costs nothing. Nobody wants to be the next typer.
 """
-from pathlib import Path
 
-TEXT = (
-    "Pause. We're now arguing about the argument, and the original problem is "
-    "enjoying the show. Last person to type an actual solution wins; everyone else owes snacks."
+import os
+
+# 18 words: a mock-official ruling, a concrete penalty, and a
+# relatable final boss (explaining the thread to Mom).
+REPLY = (
+    "Ruling: next person to argue instead of solving owes snacks "
+    "and explains this thread to Mom. Choose wisely."
 )
 
 
 def main() -> None:
-    assert 1 <= len(TEXT) <= 280, "gate: entry.txt is 1 to 280 characters"
-    out_dir = Path("/output") if Path("/output").is_dir() else Path("output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
+    # Gate guard: one punchy message, well inside the size cap.
+    assert 1 <= len(REPLY) <= 280
+    assert len(REPLY.split()) <= 25
+    output_dir = "/output"
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(REPLY + "\n")
 
 
 if __name__ == "__main__":

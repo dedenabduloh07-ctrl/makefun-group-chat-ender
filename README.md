@@ -10,6 +10,6 @@ An entry for the [make.fun](https://make.fun/bounty/u-namduong-dev1809-the-one-r
 `main.py` (Python standard library only) writes the judged text to
 `/output/entry.txt`:
 
-> Pause. We're now arguing about the argument, and the original problem is enjoying the show. Last person to type an actual solution wins; everyone else owes snacks.
+> Ruling: next person to argue instead of solving owes snacks and explains this thread to Mom. Choose wisely.
 
 Run it with `python3 main.py`.
